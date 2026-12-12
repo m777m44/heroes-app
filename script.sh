@@ -1,0 +1,1 @@
+git tag pre-upgrade-1.1.0

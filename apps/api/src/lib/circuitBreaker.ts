@@ -1,0 +1,2 @@
+import CircuitBreaker from 'opossum';
+export const httpCircuitBreaker = new CircuitBreaker(async (url: string) => fetch(url).then(r => r.text()), { timeout: 5000, errorThresholdPercentage: 50, resetTimeout: 30000 });

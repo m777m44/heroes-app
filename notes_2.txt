@@ -1,0 +1,15 @@
+lib/
+├── main.dart
+├── core/app_theme.dart
+├── models/task.dart
+├── providers/task_provider.dart
+├── providers/theme_provider.dart
+├── widgets/task_card.dart
+├── widgets/empty_state.dart
+├── widgets/add_edit_task_sheet.dart
+└── screens/
+    ├── splash_screen.dart
+    ├── home_screen.dart
+    ├── task_detail_screen.dart
+    └── settings_screen.dart
+test/widget_test.dart

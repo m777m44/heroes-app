@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">أبطال GPT</string>
+    <string name="chat_title">أبطال GPT</string>
+    <string name="settings_title">إعدادات الاتصال</string>
+    <string name="settings">الإعدادات</string>
+    <string name="clear_chat">مسح المحادثة</string>
+    <string name="clear_confirm_title">مسح المحادثة؟</string>
+    <string name="clear_confirm_body">سيتم حذف كل الرسائل الحالية ولا يمكن التراجع.</string>
+    <string name="message_hint">اكتب رسالتك…</string>
+    <string name="send_message">إرسال</string>
+    <string name="stop_generating">إيقاف</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="error_title">حدث خطأ</string>
+    <string name="config_missing_title">الاتصال غير مُعدّ</string>
+    <string name="config_missing_body">أدخل مفتاح API والرابط الأساسي والنموذج من الإعدادات للبدء.</string>
+    <string name="empty_title">كيف يمكنني مساعدتك؟</string>
+    <string name="empty_body">اسأل أي شيء، أو اختر اقتراحًا للبدء.</string>
+    <string name="suggestion_1">اشرح لي مفهومًا معقدًا ببساطة</string>
+    <string name="suggestion_2">اكتب لي خطة تعلم من الصفر</string>
+    <string name="suggestion_3">ساعدني في كتابة رسالة احترافية</string>
+    <string name="api_key_label">مفتاح API</string>
+    <string name="api_key_hint">يُحفظ مشفّرًا على هذا الجهاز ومستثنى من النسخ الاحتياطي. اتركه فارغًا لاستخدام الافتراضي المدمج.</string>
+    <string name="base_url_label">الرابط الأساسي لـ API</string>
+    <string name="model_label">النموذج</string>
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="typing">جارٍ الكتابة…</string>
+    <string name="you_label">أنت</string>
+    <string name="assistant_label">المساعد</string>
+    <string name="message_error_label">تعذّر إكمال هذه الرسالة</string>
+    <string name="show_password">إظهار</string>
+    <string name="hide_password">إخفاء</string>
+    <string name="error_invalid_key">مفتاح API غير صالح أو منتهٍ. تحقق من الإعدادات.</string>
+    <string name="error_model_not_found">النموذج غير متاح لهذا المفتاح. تحقق من اسم النموذج.</string>
+    <string name="error_rate_limit">تم تجاوز حد الطلبات. انتظر قليلًا ثم حاول مجددًا.</string>
+    <string name="error_server">حدث خطأ في الخادم. حاول مجددًا لاحقًا.</string>
+    <string name="error_timeout">انتهت مهلة الاتصال. تحقق من الإنترنت وحاول مجددًا.</string>
+    <string name="error_network">لا يوجد اتصال بالإنترنت. تحقق من الشبكة وحاول مجددًا.</string>
+    <string name="error_parse">تعذّر قراءة ردّ الخادم. حاول مجددًا.</string>
+    <string name="error_generic">حدث خطأ غير متوقع. حاول مجددًا.</string>
+    <string name="error_cancelled">تم إيقاف الإرسال.</string>
+    <string name="error_config_missing">لم يتم إعداد مفتاح API بعد. افتح الإعدادات وأدخل المفتاح.</string>
+    <string name="error_settings_invalid_url">الرابط غير صالح. استخدم رابطًا يبدأ بـ https://‎، أو http://localhost للتطوير.</string>
+    <string name="error_settings_save_failed">تعذّر حفظ الإعدادات. حاول مجددًا.</string>
+</resources>

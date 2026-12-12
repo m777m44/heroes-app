@@ -1,0 +1,8 @@
+HEROES_API_KEY=
+HEROES_BASE_URL=https://api.openai.com/v1
+HEROES_MODEL=gpt-4o-mini
+# إنتاج فقط:
+HEROES_STORE_FILE=/path/to/release.keystore
+HEROES_STORE_PASSWORD=
+HEROES_KEY_ALIAS=
+HEROES_KEY_PASSWORD=

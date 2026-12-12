@@ -1,0 +1,1 @@
+git revert <commit> && git checkout pre-upgrade-1.1.0
