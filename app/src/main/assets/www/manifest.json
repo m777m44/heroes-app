@@ -1,0 +1,12 @@
+{
+  "name": "الوقت والطقس",
+  "short_name": "الطقس",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": []
+}

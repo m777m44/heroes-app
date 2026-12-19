@@ -1,46 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Heroes GPT</string>
-    <string name="chat_title">Heroes GPT</string>
-    <string name="settings_title">Connection settings</string>
-    <string name="settings">Settings</string>
-    <string name="clear_chat">Clear chat</string>
-    <string name="clear_confirm_title">Clear chat?</string>
-    <string name="clear_confirm_body">All current messages will be deleted. This cannot be undone.</string>
-    <string name="message_hint">Type your message…</string>
-    <string name="send_message">Send</string>
-    <string name="stop_generating">Stop</string>
-    <string name="retry">Retry</string>
-    <string name="error_title">Something went wrong</string>
-    <string name="config_missing_title">Connection not set up</string>
-    <string name="config_missing_body">Enter your API key, base URL and model in Settings to start.</string>
-    <string name="empty_title">How can I help you?</string>
-    <string name="empty_body">Ask anything, or tap a suggestion to start.</string>
-    <string name="suggestion_1">Explain a complex topic simply</string>
-    <string name="suggestion_2">Make me a learning plan from scratch</string>
-    <string name="suggestion_3">Help me write a professional message</string>
-    <string name="api_key_label">API key</string>
-    <string name="api_key_hint">Stored encrypted on this device and excluded from backups. Leave blank to use the built-in default.</string>
-    <string name="base_url_label">Base API URL</string>
-    <string name="model_label">Model</string>
-    <string name="save">Save</string>
-    <string name="cancel">Cancel</string>
-    <string name="typing">Typing…</string>
-    <string name="you_label">You</string>
-    <string name="assistant_label">Assistant</string>
-    <string name="message_error_label">This message could not be completed</string>
-    <string name="show_password">Show</string>
-    <string name="hide_password">Hide</string>
-    <string name="error_invalid_key">Invalid or expired API key. Check Settings.</string>
-    <string name="error_model_not_found">Model not available for this key. Check the model name.</string>
-    <string name="error_rate_limit">Rate limit reached. Wait a moment and retry.</string>
-    <string name="error_server">Server error. Please retry later.</string>
-    <string name="error_timeout">Connection timed out. Check your internet and retry.</string>
-    <string name="error_network">No internet connection. Check your network and retry.</string>
-    <string name="error_parse">Could not read the server response. Please retry.</string>
-    <string name="error_generic">Unexpected error. Please retry.</string>
-    <string name="error_cancelled">Sending stopped.</string>
-    <string name="error_config_missing">API key is not set up yet. Open Settings and enter your key.</string>
-    <string name="error_settings_invalid_url">Invalid URL. Use an https:// URL, or http://localhost for development.</string>
-    <string name="error_settings_save_failed">Could not save settings. Please retry.</string>
+    <string name="app_name">الطقس</string>
 </resources>

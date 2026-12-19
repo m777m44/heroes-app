@@ -1,36 +1,32 @@
-name: mahami
-description: "تطبيق مهام عربي يعمل بدون إنترنت"
+name: hero_clock_weather
+description: تطبيق الطقس والساعة الاحترافي
 publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.3.0 <4.0.0'
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  flutter_localizations:
-    sdk: flutter
-  cupertino_icons: ^1.0.8
-  provider: ^6.1.2
-  hive: ^2.2.3
-  hive_flutter: ^1.1.0
-  intl: any
-  google_fonts: ^6.2.1
+  cupertino_icons: ^1.0.6
+  provider: ^6.0.0
+  shared_preferences: ^2.0.0
+  audioplayers: ^5.0.0
+  url_launcher: ^6.0.0
+  geolocator: ^9.0.0
+  http: ^1.0.0
+  intl: ^0.18.0
+  google_fonts: ^6.0.0
+  flutter_animate: ^4.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
-  flutter_launcher_icons: ^0.13.1
-
-flutter_launcher_icons:
-  android: "launcher_icon"
-  ios: true
-  image_path: "assets/icon/icon.png"
-  min_sdk_android: 21
-  adaptive_icon_background: "#2563EB"
-  adaptive_icon_foreground: "assets/icon/icon.png"
+  flutter_lints: ^3.0.0
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/
+    - sounds/

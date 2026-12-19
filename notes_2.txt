@@ -1,15 +1,22 @@
-lib/
-├── main.dart
-├── core/app_theme.dart
-├── models/task.dart
-├── providers/task_provider.dart
-├── providers/theme_provider.dart
-├── widgets/task_card.dart
-├── widgets/empty_state.dart
-├── widgets/add_edit_task_sheet.dart
-└── screens/
-    ├── splash_screen.dart
-    ├── home_screen.dart
-    ├── task_detail_screen.dart
-    └── settings_screen.dart
-test/widget_test.dart
+hero_clock_weather/
+├── pubspec.yaml                              ✅ مكتمل
+├── android/app/src/main/AndroidManifest.xml  ✅ مكتمل + INTERNET + ACCESS_NETWORK_STATE
+├── lib/main.dart                             ✅ مكتمل
+├── lib/core/constants/app_colors.dart        ✅ مكتمل
+├── lib/core/constants/app_strings.dart       ✅ مكتمل
+├── lib/core/theme/app_theme.dart             ✅ مكتمل
+├── lib/core/utils/haptic_util.dart           ✅ مكتمل
+├── lib/core/di/injection_container.dart      ✅ مكتمل
+├── lib/domain/entities/weather_entity.dart   ✅ مكتمل
+├── lib/domain/repositories/weather_repository.dart ✅ مكتمل
+├── lib/domain/usecases/get_weather_usecase.dart    ✅ مكتمل
+├── lib/data/models/weather_model.dart        ✅ مكتمل
+├── lib/data/services/weather_api_service.dart    ✅ مكتمل + fallback محاكاة
+├── lib/data/repositories/weather_repository_impl.dart ✅ مكتمل
+├── lib/presentation/providers/weather_provider.dart   ✅ مكتمل + ChangeNotifier
+├── lib/presentation/widgets/animated_background.dart  ✅ مكتمل
+├── lib/presentation/widgets/custom_elevated_button.dart ✅ مكتمل + Haptic
+├── lib/presentation/widgets/glass_weather_card.dart   ✅ مكتمل + Glassmorphism + Animate
+├── lib/presentation/screens/lock_screen_preview.dart  ✅ مكتمل
+├── lib/presentation/screens/home_screen.dart          ✅ مكتمل (كان مقطوعاً)
+└── install_flutter_alpine.sh               ✅ سكريبت تثبيت Flutter لـ Alpine

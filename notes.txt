@@ -1,3 +1,10 @@
-local.properties
-*.keystore
-key.properties
+hero_clock_weather/
+├── pubspec.yaml
+├── lib/
+│   └── main.dart
+├── android/
+│   └── app/
+│       └── src/
+│           └── main/
+│               └── AndroidManifest.xml
+└── ios/ (مAuto-generat من Flutter)

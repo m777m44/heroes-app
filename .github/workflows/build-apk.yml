@@ -35,19 +35,19 @@ jobs:
           gradle assembleRelease --no-daemon
           APK="app/build/outputs/apk/release/app-release.apk"
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$APK"
-          cp "$APK" "/tmp/heroes-app.apk"
+          cp "$APK" "/tmp/weather-app.apk"
           cp "$APK" "/tmp/app-release.apk"
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: heroes-app-apk
-          path: /tmp/heroes-app.apk
+          name: weather-app-apk
+          path: /tmp/weather-app.apk
       - name: Publish GitHub Release (Latest)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v1.0.${GITHUB_RUN_NUMBER}"
-          SHA=$(sha256sum "/tmp/heroes-app.apk" | awk '{print $1}')
-          NOTES="Built & published automatically by **HEROESGPT**.\n\n- **APK:** heroes-app.apk\n- **SHA-256:** \`${SHA}\`\n\n© 2026 HEROESGPT"
-          gh release create "$TAG" "/tmp/heroes-app.apk" "/tmp/app-release.apk" \
-            --title "heroes-app ${TAG}" --notes "$(echo -e "$NOTES")" --latest
+          SHA=$(sha256sum "/tmp/weather-app.apk" | awk '{print $1}')
+          NOTES="Built & published automatically by **HEROESGPT**.\n\n- **APK:** weather-app.apk\n- **SHA-256:** \`${SHA}\`\n\n© 2026 HEROESGPT"
+          gh release create "$TAG" "/tmp/weather-app.apk" "/tmp/app-release.apk" \
+            --title "weather-app ${TAG}" --notes "$(echo -e "$NOTES")" --latest

@@ -1,113 +1,213 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
-import '../providers/task_provider.dart';
-import '../providers/theme_provider.dart';
+import '../providers/app_provider.dart';
+import '../widgets/glass_card.dart';
 
-Future<bool> _confirm(
-  BuildContext context, {
-  required String title,
-  required String message,
-  required String confirmLabel,
-  bool destructive = false,
-}) async {
-  return await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(title),
-          content: Text(message),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('إلغاء'),
-            ),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: destructive ? Colors.red.shade600 : null,
-              ),
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(confirmLabel),
-            ),
-          ],
-        ),
-      ) ??
-      false;
-}
-
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final themeProvider = context.watch<ThemeProvider>();
-    final taskProvider = context.watch<TaskProvider>();
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('الإعدادات')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          SwitchListTile(
-            secondary: const Icon(Icons.dark_mode_outlined),
-            title: const Text('الوضع الليلي'),
-            subtitle: const Text('تبديل المظهر بين الفاتح والداكن'),
-            value: themeProvider.isDark,
-            onChanged: themeProvider.setDarkMode,
+class _SettingsScreenState extends State<SettingsScreen> {
+  final TextEditingController _apiController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    final key = context.read<AppProvider>().apiKey;
+    if (key != null) _apiController.text = key;
+  }
+
+  @override
+  void dispose() {
+    _apiController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<AppProvider>(
+      builder: (context, provider, child) {
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            appBar: AppBar(
+              title: const Text('الإعدادات'),
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ),
+            body: ListView(
+              children: [
+                const SizedBox(height: 16),
+                GlassCard(
+                  margin: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: const Icon(Icons.dark_mode, color: Colors.white70),
+                        title: Text(
+                          'الوضع الليلي',
+                          style: GoogleFonts.cairo(color: Colors.white),
+                        ),
+                        subtitle: Text(
+                          provider.themeMode == ThemeMode.dark
+                              + const Text('مفعل')
+                              ? 'مفعل'
+                              : 'غير مفعل',
+                          style: const TextStyle(color: Colors.white54),
+                        ),
+                        trailing: Switch(
+                          value: provider.themeMode == ThemeMode.dark,
+                          onChanged: (_) => provider.setThemeMode(
+                            provider.themeMode == ThemeMode.dark
+                                ? ThemeMode.light
+                                : ThemeMode.dark,
+                          ),
+                        ),
+                      ),
+                      const Divider(height: 1, color: Colors.white12),
+                      ListTile(
+                        leading: const Icon(Icons.language, color: Colors.white70),
+                        title: Text(
+                          'اللغة',
+                          style: GoogleFonts.cairo(color: Colors.white),
+                        ),
+                        subtitle: Text(
+                          provider.locale.languageCode == 'ar' ? 'العربية' : 'English',
+                          style: const TextStyle(color: Colors.white54),
+                        ),
+                        trailing: DropdownButton<String>(
+                          value: provider.locale.languageCode,
+                          dropdownColor: const Color(0xFF1F2937),
+                          style: const TextStyle(color: Colors.white),
+                          items: const [
+                            DropdownMenuItem(value: 'ar', child: Text('العربية')),
+                            DropdownMenuItem(value: 'en', child: Text('English')),
+                          ],
+                          onChanged: (val) {
+                            if (val == null) return;
+                            provider.setLanguage(Locale(val, val == 'ar' ? 'SA' : 'US'));
+                          },
+                        ),
+                      ),
+                      const Divider(height: 1, color: Colors.white12),
+                      ListTile(
+                        leading: const Icon(Icons.access_time, color: Colors.white70),
+                        title: Text(
+                          'تنسيق الوقت 24 ساعة',
+                          style: GoogleFonts.cairo(color: Colors.white),
+                        ),
+                        trailing: Switch(
+                          value: provider.timeFormat24,
+                          onChanged: provider.setTimeFormat24,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                GlassCard(
+                  margin: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'مفتاح OpenWeatherMap API',
+                          style: GoogleFonts.cairo(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        TextField(
+                          controller: _apiController,
+                          obscureText: true,
+                          style: const TextStyle(color: Colors.white),
+                          decoration: InputDecoration(
+                            hintText: 'أدخل المفتاح هنا',
+                            hintStyle: const TextStyle(color: Colors.white54),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(color: Colors.white24),
+                            ),
+                            suffixIcon: IconButton(
+                              icon: const Icon(Icons.check, color: Colors.white70),
+                              onPressed: () async {
+                                await provider.setApiKey(
+                                  _apiController.text.trim().isEmpty
+                                      ? null
+                                      : _apiController.text.trim(),
+                                );
+                                if (mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('تم حفظ المفتاح'),
+                                      duration: Duration(seconds: 2),
+                                    ),
+                                  );
+                                }
+                              },
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          provider.isDemo
+                              ? 'ملاحظة: يتم عرض بيانات تجريبية لأن المفتاح غير مضبط.'
+                              : 'تم تفعيل API الفعال.',
+                          style: GoogleFonts.cairo(
+                            color: provider.isDemo ? Colors.amber : Colors.green,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                GlassCard(
+                  margin: const EdgeInsets.symmetric(horizontal: 16),
+                  child: ListTile(
+                    leading: const Icon(Icons.info, color: Colors.white70),
+                    title: Text(
+                      'عن التطبيق',
+                      style: GoogleFonts.cairo(color: Colors.white),
+                    ),
+                    subtitle: const Text(
+                      'الوقت والطقس الاحترافي\nالإصدار 2.0.0',
+                      style: TextStyle(color: Colors.white54),
+                    ),
+                    onTap: () {
+                      showAboutDialog(
+                        context: context,
+                        applicationName: 'الوقت والطقس',
+                        applicationVersion: '2.0.0',
+                        applicationIcon: const Icon(Icons.access_time, color: Colors.indigoAccent),
+                        children: [
+                          Text(
+                            'يعتمد على بيانات حقيقية من OpenWeatherMap.\nاختر أي مدينة في العالم لعرض الطقس واللحظة الزمنية بدقة.',
+                            style: GoogleFonts.cairo(color: Colors.white70, fontSize: 12),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 32),
+              ],
+            ),
           ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.bar_chart_outlined),
-            title: Text(
-                'كل المهام: ${taskProvider.totalCount}   •   منجزة: ${taskProvider.doneCount}   •   قادمة: ${taskProvider.upcomingCount}'),
-            subtitle: const Text('إحصائيات مهامك'),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.cleaning_services_outlined),
-            title: const Text('مسح المهام المنجزة'),
-            subtitle: const Text('حذف كل المهام المعلّمة كمنجزة'),
-            enabled: taskProvider.doneCount > 0,
-            onTap: () async {
-              final ok = await _confirm(
-                context,
-                title: 'مسح المنجزة؟',
-                message: 'سيتم حذف كل المهام المنجزة نهائيًا.',
-                confirmLabel: 'مسح',
-                destructive: true,
-              );
-              if (ok) await taskProvider.clearCompleted();
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.delete_forever_outlined, color: Colors.red),
-            title: const Text('حذف كل المهام',
-                style: TextStyle(color: Colors.red)),
-            enabled: taskProvider.totalCount > 0,
-            onTap: () async {
-              final ok = await _confirm(
-                context,
-                title: 'حذف كل شيء؟',
-                message: 'سيتم حذف جميع المهام نهائيًا ولا يمكن التراجع.',
-                confirmLabel: 'حذف الكل',
-                destructive: true,
-              );
-              if (ok) await taskProvider.deleteAll();
-            },
-          ),
-          const Divider(),
-          const AboutListTile(
-            icon: Icon(Icons.check_circle_outline),
-            applicationName: 'مهامي',
-            applicationVersion: '1.0.0',
-            applicationLegalese:
-                'تطبيق مهام عربي يعمل بالكامل بدون إنترنت مع حفظ محلي آمن.',
-            aboutBoxChildren: [
-              SizedBox(height: 8),
-              Text('الإصدار 1.0.0 — نظّم يومك ببساطة.'),
-            ],
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

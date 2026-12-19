@@ -1,0 +1,19 @@
+:root {
+  --color-background: #0f172a;
+  --color-surface: rgba(255, 255, 255, 0.06);
+  --color-text: #ffffff;
+  --color-text-muted: #94a3b8;
+  --color-primary: #6366f1;
+  --color-accent: #38bdf8;
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --border-radius: 16px;
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --transition: all 0.3s ease;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+html[dir="rtl"] {
+  text-align: right;
+}

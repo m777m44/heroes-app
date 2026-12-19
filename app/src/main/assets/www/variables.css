@@ -1,0 +1,90 @@
+:root {
+  --bg-primary: #0b0f19;
+  --bg-secondary: #121826;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #3b82f6;
+  --accent-glow: rgba(59, 130, 246, 0.45);
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+}
+
+/****************************
+  ثيمات الطقس الديناميكية
+****************************/
+[data-weather="sunny"] {
+  --weather-color: #fbbf24;
+  --weather-glow: rgba(251, 191, 36, 0.4);
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+[data-weather="clear-night"] {
+  --weather-color: #6366f1;
+  --weather-glow: rgba(99, 102, 241, 0.4);
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+[data-weather="cloudy"] {
+  --weather-color: #94a3b8;
+  --weather-glow: rgba(148, 163, 184, 0.35);
+  --bg-gradient: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+[data-weather="rainy"] {
+  --weather-color: #60a5fa;
+  --weather-glow: rgba(96, 165, 250, 0.4);
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+}
+[data-weather="stormy"] {
+  --weather-color: #818cf8;
+  --weather-glow: rgba(129, 140, 248, 0.45);
+  --bg-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+}
+[data-weather="snowy"] {
+  --weather-color: #e2e8f0;
+  --weather-glow: rgba(226, 232, 240, 0.35);
+  --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+}
+[data-weather="default"] {
+  --weather-color: #3b82f6;
+  --weather-glow: rgba(59, 130, 246, 0.35);
+  --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #1e293b 100%);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Segoe UI", "Tahoma", "Arial", sans-serif;
+  overflow-x: hidden;
+  direction: rtl;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-bar {
+  background: rgba(18, 24, 38, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.hidden { display: none !important; }
+.active { display: block; }

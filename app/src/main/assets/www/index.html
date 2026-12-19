@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="الوقت والطقس">
+  <title>الوقت والطقس – HEROES</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+  <div id="app">
+    <!-- شاشة القفل المعاينة -->
+    <section id="lock-screen" class="screen active">
+      <div class="lock-overlay"></div>
+      <div class="lock-content glass-card">
+        <div class="lock-header">
+          <div class="lock-avatar">👤</div>
+          <div class="lock-info">
+            <div class="lock-name">المستخدم</div>
+            <div class="lock-status" id="lock-status">جارٍ فتح القفل...</div>
+          </div>
+        </div>
+        <div class="lock-clock" id="lock-clock">12:00</div>
+        <div class="lock-date" id="lock-date">السبت، 18 ديسمبر 2026</div>
+        <div class="lock-weather glass-weather">
+          <div class="lock-weather-icon" id="lock-weather-icon">☀️</div>
+          <div class="lock-weather-temp" id="lock-weather-temp">--°</div>
+          <div class="lock-weather-desc" id="lock-weather-desc">جاري التحميل...</div>
+        </div>
+        <div class="lock-hint">اسحب للأعلى لفتح القفل</div>
+        <div class="lock-actions">
+          <button class="btn-unlock" id="btn-unlock">فتح القفل</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشاشة الرئيسية -->
+    <section id="home-screen" class="screen">
+      <!-- الخلفية المتحركة ثلاثية الأبعاد -->
+      <div class="bg-layer" id="bg-layer"></div>
+      <div class="bg-glow" id="bg-glow"></div>
+
+      <header class="home-header glass-bar">
+        <div class="header-title">
+          <span class="app-icon">⚡</span>
+          <span>HEROES</span>
+        </div>
+        <div class="header-controls">
+          <button class="icon-btn" id="btn-settings" title="الإعدادات">⚙️</button>
+          <button class="icon-btn" id="btn-lock" title="شاشة القفل">🔒</button>
+        </div>
+      </header>
+
+      <main class="home-body">
+        <div class="clock-container glass-card">
+          <div class="clock" id="main-clock">00:00</div>
+          <div class="seconds" id="main-seconds">00</div>
+          <div class="date" id="main-date">السبت، 18 ديسمبر 2026</div>
+          <div class="hijri" id="main-hijri">—</div>
+        </div>
+
+        <div class="weather-card glass-card" id="weather-card">
+          <div class="weather-header">
+            <div class="weather-location" id="weather-location">جاري تحديد الموقع...</div>
+            <div class="weather-updated" id="weather-updated">–</div>
+          </div>
+          <div class="weather-body">
+            <div class="weather-big">
+              <span class="temp" id="main-temp">--</span><span class="unit">°C</span>
+            </div>
+            <div class="weather-icon" id="weather-icon">☀️</div>
+            <div class="weather-desc" id="weather-desc">جاري التحميل...</div>
+          </div>
+          <div class="weather-details">
+            <div class="detail">
+              <span class="label">الرطوبة</span>
+              <span class="value" id="detail-humidity">--%</span>
+            </div>
+            <div class="detail">
+              <span class="label">الضغط</span>
+              <span class="value" id="detail-pressure">-- hPa</span>
+            </div>
+            <div class="detail">
+              <span class="label">الرياح</span>
+              <span class="value" id="detail-wind">-- كم/س</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions glass-card">
+          <div class="actions-title">إجراءات سريعة</div>
+          <div class="actions-grid">
+            <button class="action-btn" id="btn-today">اليوم</button>
+            <button class="action-btn" id="btn-tomorrow">غداً</button>
+            <button class="action-btn" id="btn-weekly">الأسبوع</button>
+            <button class="action-btn" id="btn-refresh">تحديث</button>
+          </div>
+        </div>
+      </main>
+
+      <div class="home-footer glass-bar">
+        <div class="footer-text">
+          <span id="footer-status">متصل</span>
+          <span class="footer-divider">|</span>
+          <span id="footer-battery">—%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- لوحة الإعدادات -->
+    <section id="settings-panel" class="panel hidden glass-card">
+      <div class="panel-header">
+        <span>الإعدادات</span>
+        <button class="panel-close" id="btn-settings-close">✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="settings-group">
+          <div class="settings-group-title">المظهر</div>
+          <div class="setting-row">
+            <span>الوضع الليلي</span>
+            <label class="switch">
+              <input type="checkbox" id="toggle-dark">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span>اللغة</span>
+            <select id="select-lang">
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group-title">الصوت والتنبيهات</div>
+          <div class="setting-row">
+            <span>صوت đếم<th>الساعة</th></span>
+            <label class="switch">
+              <input type="checkbox" id="toggle-tick" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span>اهتزاز عند التغيير</span>
+            <label class="switch">
+              <input type="checkbox" id="toggle-vibe" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group-title">المدينة للطقس</div>
+          <div class="setting-row">
+            <input type="text" id="input-city" placeholder="أدخل اسم المدينة">
+          </div>
+          <button class="btn-save-city" id="btn-save-city">حفظ المدينة</button>
+        </div>
+        <div class="setting-row">
+          <button class="btn-reset" id="btn-reset">إعادة الضبط الافتراضي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- إشعار مؤقت -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
