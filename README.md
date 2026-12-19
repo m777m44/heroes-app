@@ -1,4 +1,4 @@
-# الطقس
+# قم في تطويرها بشكل كبير جد
 
 Built, merged, and packaged automatically with **HEROESGPT**.
 

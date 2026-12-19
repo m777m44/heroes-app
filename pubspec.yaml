@@ -1,24 +1,24 @@
 name: hero_clock_weather
-description: تطبيق الطقس والساعة الاحترافي
+description: تطبيق الساعة والطقس الاحترافي بتصميم Glassmorphism ثلاثي الأبعاد.
 publish_to: 'none'
-version: 1.0.0+1
+version: 2.0.0+1
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.6
-  provider: ^6.0.0
-  shared_preferences: ^2.0.0
-  audioplayers: ^5.0.0
-  url_launcher: ^6.0.0
-  geolocator: ^9.0.0
-  http: ^1.0.0
-  intl: ^0.18.0
-  google_fonts: ^6.0.0
-  flutter_animate: ^4.0.0
+  shared_preferences: ^2.2.2
+  audioplayers: ^5.2.1
+  provider: ^6.1.1
+  url_launcher: ^6.3.0
+  geolocator: ^10.1.1
+  google_fonts: ^6.1.0
+  flutter_animate: ^4.5.0
+  http: ^1.2.1
+  intl: ^0.19.0
 
 dev_dependencies:
   flutter_test:
@@ -28,5 +28,4 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/
-    - sounds/
+    - assets/sounds/

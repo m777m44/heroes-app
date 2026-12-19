@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../core/constants/app_colors.dart'
-import '../../core/constants/app_strings.dart'
-import '../../presentation/providers/settings_provider.dart'
-import '../../core/utils/haptic_util.dart'
+import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_strings.dart';
+import '../../presentation/providers/settings_provider.dart';
+import '../../core/utils/haptic_util.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
