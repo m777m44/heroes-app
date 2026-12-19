@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -207,6 +205,9 @@ class AppProvider extends ChangeNotifier {
   @override
   void dispose() {
     _clockTimer?.cancel();
-    super.dispose();
+    super.dispose;
   }
 }
+
+import 'dart:convert';
+import 'package:http/http.dart' as http;

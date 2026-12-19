@@ -1,10 +1,10 @@
-# قم في تطويرها بشكل كبير جد
+# المهمة: اقترح ترقيات مرتبة
 
 Built, merged, and packaged automatically with **HEROESGPT**.
 
 - **Package:** `com.heroes.heroes_app`
 - **Type:** ANDROID_NATIVE
-- **Merged Files:** 189
+- **Merged Files:** 191
 
 ## Files
 - `pubspec.yaml` (YAML · 24 lines · 501 B)
@@ -196,6 +196,8 @@ Built, merged, and packaged automatically with **HEROESGPT**.
 - `lib/widgets/glass_card.dart` (DART · 37 lines · 957 B)
 - `lib/widgets/hourly_forecast.dart` (DART · 85 lines · 2.7 KB)
 - `lib/widgets/daily_forecast.dart` (DART · 86 lines · 2.8 KB)
+- `config.yml` (YAML · 30 lines · 695 B)
+- `main.dart` (DART · 24 lines · 1.0 KB)
 
 ## Automatic APK Build & Publishing
 Every push to `main` runs GitHub Actions (`.github/workflows/build-apk.yml`), builds a signed Android APK, and publishes it to **GitHub Releases**.

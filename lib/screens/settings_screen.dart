@@ -58,6 +58,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         subtitle: Text(
                           provider.themeMode == ThemeMode.dark
+                              + const Text('مفعل')
                               ? 'مفعل'
                               : 'غير مفعل',
                           style: const TextStyle(color: Colors.white54),
